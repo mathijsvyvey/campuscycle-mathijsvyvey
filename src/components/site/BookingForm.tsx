@@ -27,6 +27,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { MADE_UP_DATA_NOTICE } from '@/content/campus-cycle'
+import { formatPrice } from '@/lib/format'
 import type { Repair } from '@/payload-types'
 import type { BookingField, BookingResult, BookingValues } from '@/tasks/book-slot/createBooking'
 import { saveBooking } from '@/tasks/book-slot/saveBooking'
@@ -97,7 +98,9 @@ function RepairChoice({ repairs }: { repairs: BookingFormProps['repairs'] }) {
         return (
           <label key={repair.id} className="flex min-h-11 items-center gap-3">
             <input type="checkbox" name="repairs" value={repair.id} defaultChecked={sent.repairs?.includes(String(repair.id))} className="size-5 accent-ink" />
-            {label}
+            <span>
+              {label} ({formatPrice(repair.price)})
+            </span>
           </label>
         )
       })}
